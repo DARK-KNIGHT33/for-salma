@@ -1687,7 +1687,7 @@ function fly(){var p=document.createElement("div"),r=$("msend").getBoundingClien
 $("mform").onsubmit=function(e){e.preventDefault();if(busy)return;var m=$("mmsg").value.trim();
   if(!m){note("Write me a few words first 🤍");var f=$("mform");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");return}
   var wait=Math.ceil((until-Date.now())/1000);if(wait>0){note("One moment, you can send again in "+wait+"s");return}
-  var p={name:"Salma",mood:mood,title:$("mtit").value.trim()||"Untitled Note",message:m,sent_at:new Date().toLocaleString("en-GB",{timeZone:"Africa/Cairo"}),_subject:"💌 Message from Salma — "+mood,_template:"table",_captcha:"false"};
+  var p={access_key:"32f85504-ac5c-4514-b87e-cfa2156a4fa9",name:"Salma",mood:mood,title:$("mtit").value.trim()||"Untitled Note",message:m,sent_at:new Date().toLocaleString("en-GB",{timeZone:"Africa/Cairo"}),subject:"💌 Message from Salma — "+mood};
   if($("mstats").checked){var w=get("salma_wishes",[])||[];p.shared_stats="Hearts: "+n+" | Ameens: "+(get("salma_ameens",0)||0)+" | Latest wish: "+((Array.isArray(w)&&w[w.length-1])||"none")}
   busy=true;$("msend").disabled=true;$("mmsg").readOnly=$("mtit").readOnly=true;$("mfall").hidden=true;note("Flying to Ahmed’s inbox…");
   var ab=new AbortController(),to=setTimeout(function(){ab.abort()},15000);
